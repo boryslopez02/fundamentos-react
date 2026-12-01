@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ana Torres — Perfil de desarrolladora</title>
+    <meta
+      name="description"
+      content="Perfil de Ana Torres, desarrolladora frontend en formación: proyectos, habilidades y contacto."
+    />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+      <img src="../assets/avatar.svg" width="96" height="96" alt="" />
+
+      <div>
+        <h1>Ana Torres</h1>
+        <p>Desarrolladora frontend en formación. Construyo interfaces claras, accesibles y rápidas.</p>
+      </div>
+
+      <nav class="menu" aria-label="Navegación principal">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section id="sobre-mi">
+        <h2>Sobre mí</h2>
+        <p>
+          Vengo del diseño de producto y ahora me dedico a construir interfaces con HTML, CSS y
+          JavaScript. Me interesa especialmente la accesibilidad y el rendimiento percibido.
+        </p>
+        <p>
+          Actualmente estudio el roadmap de React y documento todo lo que aprendo en este
+          repositorio.
+        </p>
+
+        <h3>Habilidades</h3>
+        <ul>
+          <li>HTML semántico y formularios accesibles</li>
+          <li>CSS moderno: flexbox, grid y responsive</li>
+          <li>JavaScript: DOM, eventos y asincronía</li>
+          <li>Git y trabajo con ramas</li>
+        </ul>
+
+        <figure>
+          <img
+            src="../assets/avatar.svg"
+            width="240"
+            height="240"
+            alt="Ilustración de Ana Torres con una camiseta morada"
+          />
+          <figcaption>Mi avatar de trabajo desde 2023.</figcaption>
+        </figure>
+      </section>
+
+      <section id="proyectos">
+        <h2>Proyectos</h2>
+        <p>Una selección de trabajos personales y ejercicios del roadmap.</p>
+
+        <article>
+          <img
+            src="../assets/proyecto-1.svg"
+            width="640"
+            height="360"
+            alt="Captura del panel de tareas con columnas de pendientes y completadas"
+          />
+          <h3>Panel de tareas</h3>
+          <p>
+            Aplicación de tareas con filtros, persistencia en localStorage y navegación por teclado.
+          </p>
+          <a href="https://example.com/tareas">Ver proyecto</a>
+        </article>
+
+        <article>
+          <img
+            src="../assets/proyecto-2.svg"
+            width="640"
+            height="360"
+            alt="Captura de la aplicación del clima con una tarjeta de temperatura"
+          />
+          <h3>API del clima</h3>
+          <p>
+            Consulta del clima por ciudad con fetch, estados de carga y manejo de errores HTTP.
+          </p>
+          <a href="https://example.com/clima">Ver proyecto</a>
+        </article>
+
+        <article>
+          <img
+            src="../assets/proyecto-3.svg"
+            width="640"
+            height="360"
+            alt="Captura de un blog estático con tarjetas de artículos"
+          />
+          <h3>Blog estático</h3>
+          <p>Blog generado con HTML y CSS, tipografía fluida y modo oscuro automático.</p>
+          <a href="https://example.com/blog">Ver proyecto</a>
+        </article>
+      </section>
+
+      <section id="contacto">
+        <h2>Contacto</h2>
+        <p>¿Trabajamos juntos? Escríbeme y te respondo en menos de 48 horas.</p>
+
+        <form action="#" method="post">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input
+              id="nombre"
+              type="text"
+              name="nombre"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="email">Correo electrónico</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+          </div>
+
+          <fieldset>
+            <legend>¿Cómo prefieres que te contacte?</legend>
+            <label>
+              <input type="radio" name="preferencia" value="email" />
+              Por correo
+            </label>
+            <label>
+              <input type="radio" name="preferencia" value="telefono" />
+              Por teléfono
+            </label>
+          </fieldset>
+
+          <div>
+            <label>
+              <input type="checkbox" name="consentimiento" required />
+              Acepto que Ana guarde mis datos para responder a este mensaje.
+            </label>
+          </div>
+
+          <button type="submit">Enviar mensaje</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>© 2026 Ana Torres. Hecho a mano con HTML, CSS y JavaScript.</p>
+      <a
+        href="https://developer.mozilla.org/es/"
+        target="_blank"
+        rel="noreferrer"
+      >Documentación en MDN</a>
+    </footer>
+  </body>
+</html>

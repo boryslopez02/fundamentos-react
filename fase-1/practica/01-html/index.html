@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ana Torres — Perfil de desarrolladora</title>
+    <meta
+      name="description"
+      content="Perfil de Ana Torres, desarrolladora frontend en formación: proyectos, habilidades y contacto."
+    />
+  </head>
+  <body>
+    <!-- TODO 1: añade un enlace «Saltar al contenido» que apunte a #contenido. -->
+
+    <!-- TODO 2: convierte este div en el landmark de cabecera. -->
+    <div class="cabecera">
+      <img
+        src="assets/avatar.svg"
+        width="96"
+        height="96"
+        alt=""
+      />
+
+      <div>
+        <h1>Ana Torres</h1>
+        <p>Desarrolladora frontend en formación. Construyo interfaces claras, accesibles y rápidas.</p>
+      </div>
+
+      <!-- TODO 3: envuelve estos enlaces en el landmark de navegación y ponle un nombre accesible. -->
+      <div class="menu">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+
+    <!-- TODO 4: convierte este div en el contenido principal con id="contenido". -->
+    <div id="contenido">
+      <!-- TODO 5: convierte este bloque en una sección semántica. -->
+      <div id="sobre-mi">
+        <h2>Sobre mí</h2>
+        <p>
+          Vengo del diseño de producto y ahora me dedico a construir interfaces con HTML, CSS y
+          JavaScript. Me interesa especialmente la accesibilidad y el rendimiento percibido.
+        </p>
+        <p>
+          Actualmente estudio el roadmap de React y documento todo lo que aprendo en este
+          repositorio.
+        </p>
+
+        <h3>Habilidades</h3>
+        <ul>
+          <li>HTML semántico y formularios accesibles</li>
+          <li>CSS moderno: flexbox, grid y responsive</li>
+          <li>JavaScript: DOM, eventos y asincronía</li>
+          <li>Git y trabajo con ramas</li>
+        </ul>
+
+        <!-- TODO 6: esta imagen necesita una leyenda semántica (figure + figcaption). -->
+        <div>
+          <img
+            src="assets/avatar.svg"
+            width="240"
+            height="240"
+            alt="Ilustración de Ana Torres con una camiseta morada"
+          />
+          <p>Mi avatar de trabajo desde 2023.</p>
+        </div>
+      </div>
+
+      <!-- TODO 7: convierte este bloque en una sección semántica. -->
+      <div id="proyectos">
+        <h2>Proyectos</h2>
+        <p>Una selección de trabajos personales y ejercicios del roadmap.</p>
+
+        <!-- TODO 8: cada proyecto debe ser un <article> con su propio encabezado.
+             Corrige también la jerarquía: los títulos de proyecto ahora son h4. -->
+        <div class="proyecto">
+          <img
+            src="assets/proyecto-1.svg"
+            width="640"
+            height="360"
+            alt="Captura del panel de tareas con columnas de pendientes y completadas"
+          />
+          <h4>Panel de tareas</h4>
+          <p>
+            Aplicación de tareas con filtros, persistencia en localStorage y navegación por teclado.
+          </p>
+          <a href="https://example.com/tareas">Ver proyecto</a>
+        </div>
+
+        <div class="proyecto">
+          <img
+            src="assets/proyecto-2.svg"
+            width="640"
+            height="360"
+            alt="Captura de la aplicación del clima con una tarjeta de temperatura"
+          />
+          <h4>API del clima</h4>
+          <p>
+            Consulta del clima por ciudad con fetch, estados de carga y manejo de errores HTTP.
+          </p>
+          <a href="https://example.com/clima">Ver proyecto</a>
+        </div>
+
+        <div class="proyecto">
+          <img
+            src="assets/proyecto-3.svg"
+            width="640"
+            height="360"
+            alt="Captura de un blog estático con tarjetas de artículos"
+          />
+          <h4>Blog estático</h4>
+          <p>
+            Blog generado con HTML y CSS, tipografía fluida y modo oscuro automático.
+          </p>
+          <a href="https://example.com/blog">Ver proyecto</a>
+        </div>
+      </div>
+
+      <!-- TODO 9: convierte este bloque en una sección semántica. -->
+      <div id="contacto">
+        <h2>Contacto</h2>
+        <p>¿Trabajamos juntos? Escríbeme y te respondo en menos de 48 horas.</p>
+
+        <!-- TODO 10: asocia cada campo con un <label>, añade tipos,
+             autocomplete, required y un type explícito al botón.
+             El nombre y el correo no deben usar solo el placeholder. -->
+        <form action="#" method="post">
+          <div>
+            <input type="text" name="nombre" placeholder="Tu nombre" />
+          </div>
+
+          <div>
+            <input type="text" name="email" placeholder="tu@correo.com" />
+          </div>
+
+          <div>
+            <textarea name="mensaje" rows="5" placeholder="Cuéntame tu idea"></textarea>
+          </div>
+
+          <!-- TODO 11: agrupa los radios en fieldset + legend. -->
+          <div>
+            <p>¿Cómo prefieres que te contacte?</p>
+            <label>
+              <input type="radio" name="preferencia" value="email" />
+              Por correo
+            </label>
+            <label>
+              <input type="radio" name="preferencia" value="telefono" />
+              Por teléfono
+            </label>
+          </div>
+
+          <div>
+            <label>
+              <input type="checkbox" name="consentimiento" />
+              Acepto que Ana guarde mis datos para responder a este mensaje.
+            </label>
+          </div>
+
+          <button>Enviar mensaje</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TODO 12: convierte este div en el landmark de pie de página. -->
+    <div class="pie">
+      <p>© 2026 Ana Torres. Hecho a mano con HTML, CSS y JavaScript.</p>
+      <a href="https://developer.mozilla.org/es/" target="_blank">Documentación en MDN</a>
+    </div>
+  </body>
+</html>

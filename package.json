@@ -7,7 +7,18 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "fase1:test": "node --test fase-1/teoria/*.test.js fase-1/practica/01-html/*.test.js fase-1/practica/02-css/*.test.js fase-1/practica/03-js/katas/*.test.js fase-1/practica/04-dom/*.test.js",
+    "fase1:test:watch": "node --test --watch fase-1/teoria/*.test.js fase-1/practica/01-html/*.test.js fase-1/practica/02-css/*.test.js fase-1/practica/03-js/katas/*.test.js fase-1/practica/04-dom/*.test.js",
+    "fase1:test:teoria": "node --test fase-1/teoria/*.test.js",
+    "fase1:test:html": "node --test fase-1/practica/01-html/*.test.js",
+    "fase1:test:css": "node --test fase-1/practica/02-css/*.test.js",
+    "fase1:test:katas": "node --test fase-1/practica/03-js/katas/*.test.js",
+    "fase1:test:dom": "node --test fase-1/practica/04-dom/*.test.js",
+    "examenes:test": "node --test fase-comun/*.test.js",
+    "tests:all": "node --test fase-1/teoria/*.test.js fase-1/practica/01-html/*.test.js fase-1/practica/02-css/*.test.js fase-1/practica/03-js/katas/*.test.js fase-1/practica/04-dom/*.test.js fase-comun/*.test.js",
+    "estado": "node fase-1/pruebas/estado.mjs",
+    "fase1:estado": "node fase-1/pruebas/estado.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -23,6 +34,7 @@
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.9",
     "globals": "^15.9.0",
+    "jsdom": "^29.1.1",
     "vite": "^5.4.1"
   }
 }

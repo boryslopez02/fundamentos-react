@@ -1,0 +1,197 @@
+/* ═══════════════════════════════════════════════════════════
+   Laboratorio 02 — CSS moderno
+   Completa cada bloque TODO. No uses !important ni estilos inline.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─────────────── 1. Tokens ─────────────── */
+
+:root {
+  --fondo: #f6f7fb;
+  --fondo-degradado: #e9edf9;
+  --superficie: #ffffff;
+  --superficie-2: #f8f9fd;
+  --texto: #141a2b;
+  --texto-suave: #5a6479;
+  --borde: #dce2ef;
+  --acento: #4f46e5;
+  --acento-2: #6366f1;
+  --acento-suave: #ecebff;
+  --exito: #0f7b4f;
+  --radio: 16px;
+  --sombra: 0 24px 60px -34px rgba(20, 26, 43, 0.4);
+  --sombra-destacada: 0 32px 70px -30px rgba(79, 70, 229, 0.45);
+  --transicion: 180ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0b0f19;
+    --fondo-degradado: #111827;
+    --superficie: #151b2b;
+    --superficie-2: #1a2234;
+    --texto: #e9edf7;
+    --texto-suave: #9aa5bd;
+    --borde: #2a3450;
+    --acento: #8f96ff;
+    --acento-2: #a5aaff;
+    --acento-suave: #242a4a;
+    --exito: #5ddba0;
+    --sombra: 0 24px 60px -28px rgba(0, 0, 0, 0.75);
+    --sombra-destacada: 0 32px 70px -26px rgba(0, 0, 0, 0.85);
+  }
+}
+
+/* ─────────────── 2. Reset y base ─────────────── */
+
+/* TODO 1: box-sizing border-box para todos los elementos y pseudo-elementos. */
+
+body {
+  /* TODO 2: quita el margen, aplica tipografía del sistema, color, line-height
+     y un fondo con degradado suave usando las variables. */
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-block: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* TODO 3: añade un :focus-visible global claro (outline de 3px y offset). */
+
+/* Utilidades ya resueltas */
+.contenedor {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─────────────── 3. Botones ─────────────── */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--transicion),
+    border-color var(--transicion),
+    color var(--transicion),
+    transform var(--transicion);
+}
+
+/* TODO 4: estilos de .boton-primario (fondo acento, texto blanco)
+   y .boton-secundario (fondo transparente, borde). */
+
+/* TODO 5: estados hover, active y focus-visible de ambos botones. */
+
+/* ─────────────── 4. Cabecera ─────────────── */
+
+/* TODO 6: .cabecera sticky arriba, con fondo semitransparente,
+   backdrop-filter blur, borde inferior y z-index. */
+
+/* TODO 7: .cabecera-interior en flex, alineado y separado.
+   Piensa qué debe pasar en móvil. */
+
+.logo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--acento);
+}
+
+/* TODO 8: .nav en flex con gap y enlaces sin subrayado.
+   Añade hover con color de acento. */
+
+/* ─────────────── 5. Hero ─────────────── */
+
+/* TODO 9: .hero con padding generoso, texto centrado y un degradado
+   radial muy sutil de fondo (opcional). */
+
+/* TODO 10: .kicker en mayúsculas, pequeño, color acento. */
+
+/* TODO 11: h1 con clamp() y ancho máximo; .hero-texto con color suave,
+   tamaño algo mayor y ancho máximo de lectura. */
+
+/* ─────────────── 6. Planes ─────────────── */
+
+/* TODO 12: .seccion-planes con padding vertical. */
+
+/* TODO 13: .planes en grid responsivo con auto-fit y minmax(260px, 1fr). */
+
+/* TODO 14: .plan como tarjeta flex en columna, con padding, borde,
+   radio, fondo, sombra y position relative. */
+
+/* TODO 15: .plan-destacado con borde de acento y sombra destacada. */
+
+/* TODO 16: .badge posicionada arriba (absolute), con fondo acento
+   y texto blanco. */
+
+/* TODO 17: .plan-descripcion con color suave. */
+
+/* TODO 18: .precio en flex alineado a la línea base.
+   El número debe ser grande y fluido con clamp(). */
+
+/* TODO 19: .lista-check sin viñetas, con gap y checks con ::before.
+   Debe ocupar el espacio disponible para empujar el botón abajo. */
+
+/* TODO 20: el botón dentro de .plan ocupa el 100% y queda al fondo
+   con margin-top: auto. */
+
+/* TODO 21: hover y :focus-within de .plan con elevación sutil.
+   En pantallas grandes, .plan-destacado puede elevarse un poco más. */
+
+.nota {
+  margin-top: 1.5rem;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* ─────────────── 7. Pie ─────────────── */
+
+/* TODO 22: .pie con borde superior, padding y texto pequeño.
+   .pie-interior en flex, separado y con wrap. */
+
+/* ─────────────── 8. Responsive ─────────────── */
+
+/* TODO 23: media query min-width: 640px para ajustar cabecera,
+   hero y planes. Mobile-first: los estilos base ya son de móvil. */
+
+/* TODO 24: en pantallas >= 900px, eleva .plan-destacado. */
+
+/* TODO 25: prefers-reduced-motion: reduce para desactivar
+   transformaciones y transiciones. */

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Examen interactivo de fundamentos de HTML, CSS y JavaScript — Fase 1 del roadmap de React."
+    />
+    <title>Examen Fase 1 · Fundamentos de la Web</title>
+    <link rel="stylesheet" href="./examen.css" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <div class="app">
+      <header class="barra">
+        <a class="marca" href="./examen.html">
+          <span class="marca-icono" aria-hidden="true">&lt;/&gt;</span>
+          <span>
+            <strong>Fundamentos React</strong>
+            <small>Fase 1 · La Web</small>
+          </span>
+        </a>
+        <p id="cronometro" class="cronometro" hidden>
+          <span class="punto" aria-hidden="true"></span>
+          <span id="tiempo">00:00</span>
+        </p>
+      </header>
+
+      <main id="contenido">
+        <!-- ══════════════════ INICIO ══════════════════ -->
+        <section id="pantalla-inicio" class="pantalla">
+          <p class="kicker">Fase 1 · Prerrequisitos de la Web</p>
+          <h1>Examen de fundamentos</h1>
+          <p class="entradilla">
+            HTML semántico, CSS moderno y JavaScript. Sin frameworks, sin
+            apuntes en modo examen. El objetivo no es aprobar: es saber
+            exactamente qué reforzar antes de tocar React.
+          </p>
+
+          <ul class="datos" aria-label="Datos del examen">
+            <li><strong>44</strong> preguntas</li>
+            <li><strong>3</strong> áreas</li>
+            <li><strong>35–45</strong> min</li>
+            <li><strong>1</strong> respuesta correcta</li>
+          </ul>
+
+          <div id="mejor-marca" class="mejor" hidden></div>
+
+          <div class="modos">
+            <button class="modo modo-examen" type="button" data-modo="examen">
+              <span class="modo-etiqueta">Modo examen</span>
+              <span class="modo-titulo">Ponte a prueba</span>
+              <span class="modo-texto">
+                Sin feedback hasta el final. Preguntas en orden aleatorio.
+                Úsalo para el diagnóstico y el cierre.
+              </span>
+              <span class="modo-accion">Empezar examen <span aria-hidden="true">→</span></span>
+            </button>
+
+            <button class="modo modo-estudio" type="button" data-modo="estudio">
+              <span class="modo-etiqueta">Modo estudio</span>
+              <span class="modo-titulo">Aprende con explicaciones</span>
+              <span class="modo-texto">
+                Corrección y explicación inmediata de cada pregunta. Puedes
+                consultar apuntes. Ideal para repasar áreas flojas.
+              </span>
+              <span class="modo-accion">Empezar a estudiar <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+
+          <div class="criterio">
+            <h2>Criterio de aprobación</h2>
+            <p>
+              <strong>≥ 80 % global</strong> y <strong>≥ 70 % en cada área</strong>.
+              Si no llegas, no pasa nada: el examen te dice exactamente qué
+              repasar y en qué laboratorio practicarlo.
+            </p>
+          </div>
+
+          <div class="temario">
+            <div class="tema tema-html">
+              <span class="tema-cifra">12</span>
+              <h3>HTML</h3>
+              <p>Semántica, formularios, accesibilidad y metadatos.</p>
+            </div>
+            <div class="tema tema-css">
+              <span class="tema-cifra">14</span>
+              <h3>CSS</h3>
+              <p>Box model, especificidad, flex, grid, responsive y foco.</p>
+            </div>
+            <div class="tema tema-js">
+              <span class="tema-cifra">18</span>
+              <h3>JavaScript</h3>
+              <p>Scope, closures, arrays, this, promesas, fetch y DOM.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════ EXAMEN ══════════════════ -->
+        <section id="pantalla-examen" class="pantalla" hidden>
+          <div class="examen-cabecera">
+            <div>
+              <p class="kicker" id="modo-activo">Modo examen</p>
+              <p class="contador" id="contador">Pregunta 1 de 44</p>
+            </div>
+            <button id="btn-salir" class="boton boton-fantasma" type="button">
+              Salir
+            </button>
+          </div>
+
+          <div
+            class="progreso"
+            role="progressbar"
+            aria-label="Progreso del examen"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span id="barra-progreso"></span>
+          </div>
+
+          <div class="examen-grid">
+            <article class="tarjeta-pregunta">
+              <div class="etiquetas">
+                <span id="etiqueta-area" class="area area-html">HTML</span>
+                <span id="etiqueta-nivel" class="nivel">base</span>
+              </div>
+
+              <h2 id="pregunta-titulo" tabindex="-1"></h2>
+              <pre id="pregunta-codigo" class="codigo" hidden><code></code></pre>
+
+              <form id="form-opciones" novalidate>
+                <fieldset>
+                  <legend class="sr-only">Elige una respuesta</legend>
+                  <div id="opciones" class="opciones"></div>
+                </fieldset>
+              </form>
+
+              <div
+                id="feedback"
+                class="feedback"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <nav class="navegacion" aria-label="Navegación entre preguntas">
+                <button id="btn-anterior" class="boton boton-secundario" type="button">
+                  ← Anterior
+                </button>
+                <div class="navegacion-derecha">
+                  <button id="btn-siguiente" class="boton boton-primario" type="button">
+                    Siguiente →
+                  </button>
+                  <button id="btn-finalizar" class="boton boton-fantasma" type="button">
+                    Finalizar
+                  </button>
+                </div>
+              </nav>
+            </article>
+
+            <aside class="lateral" aria-label="Mapa de preguntas">
+              <div class="lateral-cabecera">
+                <h3>Mapa</h3>
+                <p id="respondidas">0 de 44 respondidas</p>
+              </div>
+              <div id="paleta" class="paleta"></div>
+              <div class="leyenda">
+                <span><i class="muestra actual"></i> Actual</span>
+                <span><i class="muestra respondida"></i> Respondida</span>
+                <span><i class="muestra"></i> Pendiente</span>
+              </div>
+              <p class="atajos">
+                Atajos: <kbd>1</kbd>–<kbd>4</kbd> responder,
+                <kbd>←</kbd> <kbd>→</kbd> navegar.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ══════════════════ RESULTADOS ══════════════════ -->
+        <section id="pantalla-resultado" class="pantalla" hidden>
+          <p class="kicker">Resultado</p>
+          <div class="resultado-cabecera">
+            <div>
+              <h1 id="resultado-titulo">Examen completado</h1>
+              <p id="resultado-mensaje" class="entradilla"></p>
+            </div>
+            <div class="aro" id="aro-resultado">
+              <span id="porcentaje">0 %</span>
+              <small id="aciertos">0 / 44</small>
+            </div>
+          </div>
+
+          <div id="areas" class="areas"></div>
+
+          <section class="repaso" aria-labelledby="titulo-repaso">
+            <h2 id="titulo-repaso">Para repasar</h2>
+            <p id="repaso-intro" class="texto-suave"></p>
+            <div id="fallos" class="fallos"></div>
+          </section>
+
+          <div class="acciones">
+            <button id="btn-repetir" class="boton boton-primario" type="button">
+              Repetir examen
+            </button>
+            <button id="btn-estudiar" class="boton boton-secundario" type="button">
+              Repasar en modo estudio
+            </button>
+            <button id="btn-inicio" class="boton boton-fantasma" type="button">
+              Volver al inicio
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="pie">
+        <p>
+          Fase 1 · Fundamentos de la Web.
+          <a href="./README.md">Guía de la fase</a> ·
+          <a href="https://developer.mozilla.org/es/" target="_blank" rel="noreferrer">MDN</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="./preguntas.js"></script>
+    <script src="./examen.js"></script>
+  </body>
+</html>

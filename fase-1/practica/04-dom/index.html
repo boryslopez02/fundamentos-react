@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Lista de tareas en JavaScript puro para practicar estado, eventos y DOM."
+    />
+    <title>Mis tareas — Laboratorio DOM</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="cabecera">
+        <div>
+          <p class="kicker">Fase 1 · DOM</p>
+          <h1>Mis tareas</h1>
+        </div>
+        <p id="contador" class="contador" aria-live="polite">0 pendientes</p>
+      </header>
+
+      <form id="formulario" class="formulario" autocomplete="off">
+        <label class="sr-only" for="nueva-tarea">Nueva tarea</label>
+        <input
+          id="nueva-tarea"
+          name="tarea"
+          type="text"
+          maxlength="80"
+          placeholder="¿Qué necesitas hacer?"
+          required
+        />
+        <button class="boton" type="submit">Añadir</button>
+      </form>
+
+      <div class="barra">
+        <div class="filtros" role="group" aria-label="Filtrar tareas">
+          <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-filtro="activas" aria-pressed="false">Activas</button>
+          <button type="button" data-filtro="completadas" aria-pressed="false">
+            Completadas
+          </button>
+        </div>
+
+        <button id="limpiar" class="enlace" type="button">Limpiar completadas</button>
+      </div>
+
+      <ul id="lista" class="lista" aria-label="Lista de tareas"></ul>
+
+      <p id="vacio" class="vacio" hidden>Todavía no hay tareas. Añade la primera.</p>
+
+      <p id="anuncio" class="sr-only" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

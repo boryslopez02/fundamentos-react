@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Clases y exámenes interactivos del roadmap de React 2026."
+    />
+    <title>Clases y exámenes · Roadmap React 2026</title>
+    <style>
+      :root {
+        --fondo: #f4f6fb;
+        --fondo-2: #e8edf8;
+        --superficie: #ffffff;
+        --superficie-2: #f8f9fd;
+        --texto: #141a2b;
+        --suave: #5a6479;
+        --borde: #dce2ef;
+        --acento: #4f46e5;
+        --acento-2: #6366f1;
+        --acento-suave: #ecebff;
+        --ok: #0f7b4f;
+        --radio: 16px;
+        --sombra: 0 24px 60px -34px rgba(20, 26, 43, 0.4);
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        color-scheme: light dark;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fondo: #0b0f19;
+          --fondo-2: #111827;
+          --superficie: #151b2b;
+          --superficie-2: #1a2234;
+          --texto: #e9edf7;
+          --suave: #9aa5bd;
+          --borde: #2a3450;
+          --acento: #8f96ff;
+          --acento-2: #a5aaff;
+          --acento-suave: #242a4a;
+          --ok: #5ddba0;
+          --sombra: 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: clamp(1rem, 4vw, 3rem) 1rem;
+        color: var(--texto);
+        background:
+          radial-gradient(55rem 32rem at 15% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+          linear-gradient(180deg, var(--fondo), var(--fondo-2));
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--acento);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .app {
+        width: min(1120px, 100%);
+        margin-inline: auto;
+      }
+
+      .barra {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: clamp(2rem, 6vw, 4rem);
+      }
+
+      .marca {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: var(--texto);
+        text-decoration: none;
+      }
+
+      .marca-icono {
+        display: grid;
+        place-items: center;
+        width: 2.6rem;
+        height: 2.6rem;
+        border-radius: 12px;
+        background: var(--texto);
+        color: var(--fondo);
+        font-family: "Cascadia Code", Consolas, monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .marca strong {
+        display: block;
+        font-size: 0.92rem;
+        line-height: 1.2;
+      }
+
+      .marca small {
+        display: block;
+        color: var(--suave);
+        font-size: 0.76rem;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.86rem;
+      }
+
+      .nav a {
+        color: var(--suave);
+        text-decoration: none;
+      }
+
+      .nav a:hover {
+        color: var(--acento);
+      }
+
+      .kicker {
+        margin-bottom: 0.7rem;
+        color: var(--acento);
+        font-size: 0.76rem;
+        font-weight: 750;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      h1 {
+        max-width: 18ch;
+        font-size: clamp(2rem, 6vw, 3.6rem);
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+      }
+
+      .intro {
+        max-width: 65ch;
+        margin-top: 1rem;
+        color: var(--suave);
+        font-size: clamp(1rem, 2vw, 1.12rem);
+      }
+
+      .datos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.4rem;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+        color: var(--suave);
+        font-size: 0.86rem;
+      }
+
+      .datos strong {
+        color: var(--texto);
+      }
+
+      .fases {
+        display: grid;
+        gap: 1rem;
+        margin-top: clamp(2rem, 5vw, 3rem);
+      }
+
+      .fase {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 1rem 1.25rem;
+        align-items: start;
+        padding: 1.4rem;
+        border: 1px solid var(--borde);
+        border-radius: var(--radio);
+        background: var(--superficie);
+        box-shadow: var(--sombra);
+        transition: border-color 160ms ease, transform 160ms ease;
+      }
+
+      .fase:hover {
+        border-color: var(--acento);
+        transform: translateY(-2px);
+      }
+
+      .fase-numero {
+        display: grid;
+        place-items: center;
+        width: 2.6rem;
+        height: 2.6rem;
+        border-radius: 12px;
+        background: var(--acento-suave);
+        color: var(--acento);
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      .fase h2 {
+        font-size: clamp(1.1rem, 2vw, 1.3rem);
+        letter-spacing: -0.02em;
+      }
+
+      .fase p {
+        margin-top: 0.3rem;
+        color: var(--suave);
+        font-size: 0.9rem;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 0.8rem;
+        margin-top: 0.7rem;
+        color: var(--suave);
+        font-size: 0.76rem;
+      }
+
+      .meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .acciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: flex-end;
+      }
+
+      .boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.6rem;
+        padding: 0.55rem 0.9rem;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        font-weight: 650;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .boton-primario {
+        background: var(--acento);
+        color: #fff;
+      }
+
+      .boton-primario:hover {
+        background: var(--acento-2);
+      }
+
+      .boton-secundario {
+        border-color: var(--borde);
+        background: transparent;
+        color: var(--texto);
+      }
+
+      .boton-secundario:hover {
+        border-color: var(--acento);
+        color: var(--acento);
+      }
+
+      .nota {
+        margin-top: 2rem;
+        padding: 1.2rem 1.4rem;
+        border: 1px dashed color-mix(in srgb, var(--acento) 40%, var(--borde));
+        border-radius: var(--radio);
+        background: color-mix(in srgb, var(--acento) 5%, var(--superficie));
+        color: var(--suave);
+        font-size: 0.88rem;
+      }
+
+      .nota strong {
+        color: var(--texto);
+      }
+
+      .pie {
+        margin-top: 3rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--borde);
+        color: var(--suave);
+        font-size: 0.78rem;
+      }
+
+      @media (max-width: 720px) {
+        .fase {
+          grid-template-columns: auto minmax(0, 1fr);
+        }
+
+        .acciones {
+          grid-column: 1 / -1;
+          justify-content: flex-start;
+          padding-top: 0.5rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+
+        .fase:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="barra">
+        <a class="marca" href="./examenes.html">
+          <span class="marca-icono" aria-hidden="true">&lt;/&gt;</span>
+          <span>
+            <strong>Fundamentos React</strong>
+            <small>Roadmap 2026</small>
+          </span>
+        </a>
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="./ROADMAP.md">Roadmap</a>
+          <a href="./GLOSARIO.md">Glosario</a>
+          <a href="./fase-1/README.md">Fase 1</a>
+        </nav>
+      </header>
+
+      <main>
+        <p class="kicker">Academia · 8 fases</p>
+        <h1>Clases y exámenes del roadmap</h1>
+        <p class="intro">
+          Cada fase tiene una clase, un examen interactivo y un reto práctico.
+          El examen se corrige al instante en modo estudio y guarda tu mejor
+          marca en modo examen. Sin frameworks escondidos: todo el material
+          vive en este repositorio.
+        </p>
+
+        <ul class="datos" aria-label="Datos del curso">
+          <li><strong>8</strong> fases</li>
+          <li><strong>128</strong> preguntas</li>
+          <li><strong>109</strong> tests automáticos</li>
+          <li><strong>1</strong> proyecto hilo conductor</li>
+        </ul>
+
+        <div class="fases">
+          <article class="fase">
+            <span class="fase-numero" aria-hidden="true">1</span>
+            <div>
+              <h2>Prerrequisitos de la Web</h2>
+              <p>HTML semántico, CSS moderno, JavaScript y DOM. La base sin la que React es copiar y pegar.</p>
+              <div class="meta">
+                <span>44 preguntas</span>
+                <span>4 laboratorios</span>
+                <span>98 tests</span>
+              </div>
+            </div>
+            <div class="acciones">
+              <a class="boton boton-secundario" href="./fase-1/README.md">Clase</a>
+              <a class="boton boton-primario" href="./fase-1/teoria/examen.html">Examen</a>
+            </div>
+          </article>
+
+          <article class="fase">
+            <span class="fase-numero" aria-hidden="true">2</span>
+            <div>
+              <h2>Fundamentos de React</h2>
+              <p>JSX, componentes, props, estado, eventos y efectos. El modelo mental declarativo.</p>
+              <div class="meta">
+                <span>12 preguntas</span>
+                <span>Reto: tablero React</span>
+              </div>
+            </div>
+            <div class="acciones">
+              <a class="boton boton-secundario" href="./fase-2/README.md">Clase</a>
+              <a class="boton boton-primario" href="./fase-2/teoria/examen.html">Examen</a>
+            </div>
+          </article>
+
+          <article class="fase">
+            <span class="fase-numero" aria-hidden="true">3</span>
+            <div>
+              <h2>Conceptos intermedios</h2>
+              <p>useReducer + contexto, APIs, React Router y formularios con Zod.</p>
+              <div class="meta">
+                <span>12 preguntas</span>
+                <span>Reto: app con rutas y API</span>
+              </div>
+            </div>
+            <div class="acciones">
+              <a class="boton boton-secundario" href="./fase-3/README.md">Clase</a>
+              <a class="boton boton-primario" href="./fase-3/teoria/examen.html">Examen</a>
+            </div>
+          </article>
+
+          <article class="fase">
+            <span class="fase-numero" aria-hidden="true">4</span>
+            <div>
+              <h2>Estilizado y UI</h2>
+              <p>CSS Modules, Tailwind, CSS-in-JS, sistemas de diseño y accesibilidad.</p>
+              <div class="meta">
+                <span>12 preguntas</span>
+                <span>Reto: sistema visual</span>
+              </div>
+            </div>
+            <div class="acciones">
+              <a class="boton boton-secundario" href="./fase-4/README.md">Clase</a>
+              <a class="boton boton-primario" href="./fase-4/teoria/examen.html">Examen</a>
+            </div>
+          </article>
+
+          <article class="fase">
+            <span class="fase-numero" aria-hidden="true">5</span>
+            <div>
+              <h2>Optimización de rendimiento</h2>
+              <p>useMemo, useCallback, React Compiler, lazy/Suspense y profiling real.</p>
+              <div class="meta">
+                <span>12 preguntas</span>
+                <span>Reto: medir y optimizar</span>
+              </div>
+            </div>
+            <div class="acciones">
+              <a class="boton boton-secundario" href="./fase-5/README.md">Clase</a>
+              <a class="boton boton-primario" href="./fase-5/teoria/examen.html">Examen</a>
+            </div>
+          </article>
+
+          <article class="fase">
+            <span class="fase-numero" aria-hidden="true">6</span>
+            <div>
+              <h2>Calidad, testing y estado</h2>
+              <p>Lint, formato, tests, Zustand o Redux Toolkit y TypeScript estricto.</p>
+              <div class="meta">
+                <span>12 preguntas</span>
+                <span>Reto: proyecto mantenible</span>
+              </div>
+            </div>
+            <div class="acciones">
+              <a class="boton boton-secundario" href="./fase-6/README.md">Clase</a>
+              <a class="boton boton-primario" href="./fase-6/teoria/examen.html">Examen</a>
+            </div>
+          </article>
+
+          <article class="fase">
+            <span class="fase-numero" aria-hidden="true">7</span>
+            <div>
+              <h2>Renderizado y frameworks</h2>
+              <p>CSR, SSR, SSG, hidratación, RSC, Next.js, Remix, TanStack Start y Astro.</p>
+              <div class="meta">
+                <span>12 preguntas</span>
+                <span>Reto: comparar estrategias</span>
+              </div>
+            </div>
+            <div class="acciones">
+              <a class="boton boton-secundario" href="./fase-7/README.md">Clase</a>
+              <a class="boton boton-primario" href="./fase-7/teoria/examen.html">Examen</a>
+            </div>
+          </article>
+
+          <article class="fase">
+            <span class="fase-numero" aria-hidden="true">8</span>
+            <div>
+              <h2>Ecosistema avanzado</h2>
+              <p>Animación, 3D, tablas, i18n, runtimes, React Native, Electron y Tauri.</p>
+              <div class="meta">
+                <span>12 preguntas</span>
+                <span>Reto: especialización</span>
+              </div>
+            </div>
+            <div class="acciones">
+              <a class="boton boton-secundario" href="./fase-8/README.md">Clase</a>
+              <a class="boton boton-primario" href="./fase-8/teoria/examen.html">Examen</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="nota">
+          <strong>Orden recomendado:</strong> no saltes fases. Haz el examen de
+          diagnóstico en modo examen, repasa las áreas flojas en modo estudio y
+          cierra con el reto práctico. La Fase 1 incluye además laboratorios con
+          tests automáticos.
+        </p>
+      </main>
+
+      <footer class="pie">
+        <p>
+          Roadmap React 2026 · <a href="./ROADMAP.md">Mapa completo</a> ·
+          <a href="./GLOSARIO.md">Glosario</a> ·
+          <a href="./fase-1/PRUEBAS.md">Pruebas de la Fase 1</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

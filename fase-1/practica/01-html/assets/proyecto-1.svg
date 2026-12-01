@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="titulo-p1">
+  <title id="titulo-p1">Panel de tareas con columnas de pendientes y completadas</title>
+  <rect width="640" height="360" rx="18" fill="#eef2ff" />
+  <rect x="36" y="32" width="568" height="48" rx="10" fill="#ffffff" />
+  <circle cx="64" cy="56" r="11" fill="#6366f1" />
+  <rect x="86" y="49" width="120" height="14" rx="7" fill="#c7d2fe" />
+  <rect x="36" y="104" width="268" height="220" rx="14" fill="#ffffff" />
+  <rect x="336" y="104" width="268" height="220" rx="14" fill="#ffffff" />
+  <text x="56" y="136" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#312e81">Pendientes</text>
+  <text x="356" y="136" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#047857">Completadas</text>
+  <g fill="#e0e7ff">
+    <rect x="56" y="154" width="228" height="38" rx="8" />
+    <rect x="56" y="202" width="228" height="38" rx="8" />
+    <rect x="56" y="250" width="228" height="38" rx="8" />
+  </g>
+  <g fill="#a7f3d0">
+    <rect x="356" y="154" width="228" height="38" rx="8" />
+    <rect x="356" y="202" width="228" height="38" rx="8" />
+  </g>
+  <g fill="#4f46e5">
+    <circle cx="74" cy="173" r="6" />
+    <circle cx="74" cy="221" r="6" />
+    <circle cx="74" cy="269" r="6" />
+  </g>
+  <g fill="#059669">
+    <circle cx="374" cy="173" r="6" />
+    <circle cx="374" cy="221" r="6" />
+  </g>
+</svg>

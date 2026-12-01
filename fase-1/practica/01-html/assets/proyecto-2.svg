@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="titulo-p2">
+  <title id="titulo-p2">Aplicación del clima con una tarjeta de temperatura</title>
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0ea5e9" />
+      <stop offset="1" stop-color="#e0f2fe" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="18" fill="url(#cielo)" />
+  <circle cx="510" cy="86" r="42" fill="#fef08a" />
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="160" cy="92" rx="62" ry="30" />
+    <ellipse cx="210" cy="82" rx="48" ry="26" />
+    <ellipse cx="120" cy="82" rx="40" ry="22" />
+  </g>
+  <rect x="170" y="130" width="300" height="186" rx="18" fill="#ffffff" />
+  <text x="200" y="174" font-family="Segoe UI, sans-serif" font-size="16" fill="#64748b">Madrid, ES</text>
+  <text x="200" y="252" font-family="Segoe UI, sans-serif" font-size="72" font-weight="800" fill="#0f172a">21°</text>
+  <text x="200" y="286" font-family="Segoe UI, sans-serif" font-size="15" fill="#475569">Parcialmente nublado</text>
+  <g fill="#0284c7">
+    <circle cx="430" cy="246" r="10" />
+    <circle cx="448" cy="232" r="14" />
+    <circle cx="466" cy="246" r="10" />
+  </g>
+</svg>
